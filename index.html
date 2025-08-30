@@ -11,8 +11,8 @@
       theme: {
         extend: {
           colors: {
-            primary: '#0207AB',  // cor institucional
-            whatsapp: '#178e17' //oficial do botão
+            primary: '#0207AB',
+            whatsapp: '#178e17'
           }
         }
       }
@@ -32,8 +32,18 @@
   <!-- Conteúdo principal -->
   <main class="flex-1">
     <div class="max-w-5xl mx-auto px-6 py-10">
+      <!-- Campo de busca -->
+      <div class="mb-8">
+        <input 
+          id="busca" 
+          type="text" 
+          placeholder="Digite para buscar um grupo..." 
+          class="w-full px-4 py-3 rounded-xl shadow-md border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition"
+        >
+      </div>
+
       <div id="lista-grupos" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- Os grupos serão renderizados aqui -->
+        <!-- Grupos renderizados via JS -->
       </div>
     </div>
   </main>
