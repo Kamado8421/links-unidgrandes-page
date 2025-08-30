@@ -1,25 +1,25 @@
-const grupos = [
-  {nome: "Biomedicina (Nível Nacional)", link: "https://chat.whatsapp.com/ENaZOmMvFFv7vDnsNOqSrg"},
-  {nome: "Biomedicina", link: "https://chat.whatsapp.com/GZS4bEVDpYvDdGpJFEmyPA"},
-  {nome: "Biomed Castanhal", link: "https://chat.whatsapp.com/DfUCvqvvmPQ9AfxVfi7i2z?mode=r_c"},
-  {nome: "Grupo Geral de Pedagogia", link: "https://chat.whatsapp.com/EXkVfsSnREIKNXiiAo1VEe"},
-  {nome: "Ciência da Computação", link: "https://chat.whatsapp.com/B4sg9PECdvq11KWXQHOJn5"},
-];
+const grupos = ordenarGruposPorNome([
+    { nome: "Biomedicina (Nível Nacional)", link: "https://chat.whatsapp.com/ENaZOmMvFFv7vDnsNOqSrg" },
+    { nome: "Biomedicina", link: "https://chat.whatsapp.com/GZS4bEVDpYvDdGpJFEmyPA" },
+    { nome: "Biomed Castanhal", link: "https://chat.whatsapp.com/DfUCvqvvmPQ9AfxVfi7i2z?mode=r_c" },
+    { nome: "Grupo Geral de Pedagogia", link: "https://chat.whatsapp.com/EXkVfsSnREIKNXiiAo1VEe" },
+    { nome: "Ciência da Computação", link: "https://chat.whatsapp.com/B4sg9PECdvq11KWXQHOJn5" },
+])
 
 const container = document.getElementById('lista-grupos');
 const inputBusca = document.getElementById('busca');
 
 function renderGrupos(lista) {
-  container.innerHTML = ''; // limpa os cards atuais
+    container.innerHTML = ''; // limpa os cards atuais
 
-  lista.forEach(grupo => {
-    const card = document.createElement('div');
-    card.className = `
+    lista.forEach(grupo => {
+        const card = document.createElement('div');
+        card.className = `
       bg-white rounded-2xl shadow-md p-6 flex flex-col justify-between
       transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl
     `;
 
-    card.innerHTML = `
+        card.innerHTML = `
       <h2 class="text-lg font-semibold text-gray-900 mb-4">
         ${grupo.nome}
       </h2>
@@ -37,17 +37,17 @@ function renderGrupos(lista) {
       </a>
     `;
 
-    container.appendChild(card);
-  });
+        container.appendChild(card);
+    });
 
-  // Se não encontrar grupos, mostra mensagem
-  if (lista.length === 0) {
-    container.innerHTML = `
+    // Se não encontrar grupos, mostra mensagem
+    if (lista.length === 0) {
+        container.innerHTML = `
       <div class="col-span-full text-center text-gray-500">
         Nenhum grupo encontrado.
       </div>
     `;
-  }
+    }
 }
 
 // Renderiza todos os grupos inicialmente
@@ -55,7 +55,13 @@ renderGrupos(grupos);
 
 // Filtro conforme digita
 inputBusca.addEventListener('input', () => {
-  const termo = inputBusca.value.toLowerCase();
-  const filtrados = grupos.filter(g => g.nome.toLowerCase().includes(termo));
-  renderGrupos(filtrados);
+    const termo = inputBusca.value.toLowerCase();
+    const filtrados = grupos.filter(g => g.nome.toLowerCase().includes(termo));
+    renderGrupos(filtrados);
 });
+
+function ordenarGruposPorNome(grupos) {
+    return grupos.sort((a, b) =>
+        a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
+    );
+}
